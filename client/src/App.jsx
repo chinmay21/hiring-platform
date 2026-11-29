@@ -11,6 +11,7 @@ import ProtectedRoute from './components/auth/ProtectedRoute'
 import ApplicantDashboard from './components/dashboards/ApplicantDashboard'
 import JobApplication from './pages/JobApplication'
 import Jobs from './pages/Jobs'
+import RecruiterDashboard from './components/dashboards/RecruiterDashboard'
 
 
 function App() {
@@ -62,6 +63,12 @@ function App() {
           <Route
             path='/applicant/:industry/apply/:jobId'
             element={<JobApplication/>}
+          />
+        </Route>
+        <Route element={<ProtectedRoute allowedRoles={['employer']}/>}>
+          <Route
+            path='/employer/dashboard'
+            element={<RecruiterDashboard/>}
           />
         </Route>
         <Route

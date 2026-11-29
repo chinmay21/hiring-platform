@@ -25,10 +25,11 @@ const Login = () => {
         .then((result) => {
             toast.success("Logged in successfully");
             const role = result.user.role
-            const industry = result.user.industry;
-            const slug = industry.toLowerCase().split(" ").join("-")
             console.log(role)
             if(role === "applicant") {
+                const industry = result.user.industry;
+                const slug = industry.toLowerCase().split(" ").join("-");
+                
                 navigate(`/applicant/${slug}/dashboard`);
             }
             if(role === "employer") {
