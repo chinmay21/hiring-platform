@@ -8,7 +8,8 @@ export const endpoints = {
 export const jobEndpoints = {
     FETCH_FILTERED_JOBS_API: BASE_URL + "/api/v1/job/getUserJobs",
     FETCH_JOB_API: BASE_URL + "/api/v1/job/getJob/",
-    FETCH_ALL_JOBS: BASE_URL + "/api/v1/job/getAllJobs"
+    FETCH_ALL_JOBS: BASE_URL + "/api/v1/job/getAllJobs",
+    FETCH_CREATED_JOBS: BASE_URL + "/api/v1/job/getCreatedJobs"
 }
 
 export const uploadcareEndpoints = {

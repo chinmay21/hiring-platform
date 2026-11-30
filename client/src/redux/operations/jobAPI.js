@@ -40,3 +40,16 @@ export const getAllJobs = createAsyncThunk('/job/getAllJobs', async(_, thunkAPI)
         return thunkAPI.rejectWithValue(error.response?.data?.message || error.message);
     }
 });
+
+export const getCreatedJobs = createAsyncThunk("/job/getCreatedJobs", async(_, thunkAPI) => {
+    try{
+        const response = await apiConnector("GET", jobEndpoints.FETCH_CREATED_JOBS);
+
+        return response.data;
+    }
+    catch(error) {
+        console.error("getCreatedJobs error:", error.response?.data || error);
+
+        return thunkAPI.rejectWithValue(error.response?.data?.message || error.message);
+    }
+})

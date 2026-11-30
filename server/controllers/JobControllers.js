@@ -334,3 +334,31 @@ exports.getJob = async (req, res) => {
         });
     }
 }
+
+exports.getCreatedJobs = async (req, res) => {
+    try{
+        const userId = req.user.id;
+        const createdJobs = await Job.find({ createdBy: userId }).populate("createdBy", "name").exec();
+
+        if(createdJobs.length === 0) {
+            return res.status(400).json({
+                success:false,
+                message:"No created job found!",
+            });
+        }
+
+        return res.status(200).json({
+            success:true,
+            message:"Fetched created jobs successfully",
+            data:createdJobs,
+        });
+    }
+    catch(error) {
+        console.error("Unable to fetch created jobs:", error);
+        return res.status(500).json({
+            success:false,
+            message:"Error occured while processing your request",
+            error:error
+        });
+    }
+}
