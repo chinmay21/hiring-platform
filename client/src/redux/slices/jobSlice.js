@@ -75,7 +75,7 @@ const jobSlice = createSlice({
                 state.loading = false;
                 state.createdJobs = action.payload.data;
             })
-            .addCase(getCreatedJobs, (state, action) => {
+            .addCase(getCreatedJobs.rejected, (state, action) => {
                 state.loading = false;
                 state.error = action.payload;
             })
