@@ -1,6 +1,5 @@
 import { createSlice } from "@reduxjs/toolkit";
-import { getAllJobs, getFilteredJobs, getJobById } from "../operations/jobAPI";
-import { getCreatedJobs } from "../../../../server/controllers/JobControllers";
+import { getAllJobs, getFilteredJobs, getJobById, getCreatedJobs } from "../operations/jobAPI";
 
 const initialState = {
     jobs: [],
