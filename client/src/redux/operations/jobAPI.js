@@ -52,4 +52,4 @@ export const getCreatedJobs = createAsyncThunk("/job/getCreatedJobs", async(_, t
 
         return thunkAPI.rejectWithValue(error.response?.data?.message || error.message);
     }
-})
+});

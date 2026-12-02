@@ -69,7 +69,7 @@ const jobSlice = createSlice({
             })
             .addCase(getCreatedJobs.pending, (state) => {
                 state.loading = true;
-                state.createdJobs = null;
+                state.error = null;
             })
             .addCase(getCreatedJobs.fulfilled, (state, action) => {
                 state.loading = false;
