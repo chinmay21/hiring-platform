@@ -1,7 +1,7 @@
 import React, { useEffect } from 'react'
 import Navbar from '../Navbar'
 import Footer from '../Footer'
-
+import { useNavigate, useLocation } from 'react-router-dom'
 import { IoAddOutline, IoPeopleOutline } from "react-icons/io5"
 import {
   FiBriefcase,
@@ -16,6 +16,8 @@ import { getCreatedJobs } from '../../redux/operations/jobAPI'
 
 const RecruiterDashboard = () => {
   const dispatch = useDispatch()
+  const navigate = useNavigate()
+  const location = useLocation()
 
   const { createdJobs = [], loading, error } = useSelector(
     (state) => state.job
@@ -38,6 +40,11 @@ const RecruiterDashboard = () => {
     "md:grid md:grid-cols-[2fr_1.5fr_1fr_1.2fr] md:gap-4 md:px-8"
 
   const handlePostJob = () => {
+    navigate('/employer/dashboard/post-job', {
+      state: {
+        backgroundLocation: location
+      }
+    })
   }
 
   const handleViewApplications = (jobId) => {
