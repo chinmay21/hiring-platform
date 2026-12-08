@@ -21,6 +21,7 @@ import JobApplication from './pages/JobApplication'
 import Jobs from './pages/Jobs'
 import RecruiterDashboard from './components/dashboards/RecruiterDashboard'
 import PostJobModal from './components/dashboards/PostJobModal'
+import JobForm from './components/dashboards/JobForm'
 
 function AppRoutes() {
   const location = useLocation()
@@ -89,7 +90,7 @@ function AppRoutes() {
               path='/employer/dashboard/post-job'
               element={
                 <PostJobModal>
-                  <p>Job form will go here.</p>
+                  <JobForm/>
                 </PostJobModal>
               }
             />
