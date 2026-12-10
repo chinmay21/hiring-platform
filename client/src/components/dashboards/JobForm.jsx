@@ -1,5 +1,6 @@
 import React, { useState } from 'react'
 import { useForm } from 'react-hook-form'
+import { IoAddOutline } from "react-icons/io5";
 
 const JobForm = () => {
   const { register, handleSubmit, formState: { errors }, watch, setValue } = useForm({defaultValues: { requiredSkills: [] }, mode:onsubmit});
@@ -20,7 +21,7 @@ const JobForm = () => {
       shouldDirty: true
     });
 
-    skillInput('');
+    setSkillInput('');
   }
 
   const handleRemoveSkill = (skillToRemove) => {
@@ -34,30 +35,34 @@ const JobForm = () => {
     )
   }
 
-
   return (
     <div>
       <div>
         <form onSubmit={handleSubmit()}>
-          <div>
-            <label htmlFor='jobTitle'>Job Title</label>
+          <div className='flex flex-col gap-2 py-3'>
+            <label htmlFor='jobTitle' className='text-[#5D0703] font-bebas text-xl'>Job Title</label>
             <input 
               {...register("jobTitle", { required: "Job title is required" })} type='text' name='jobTitle' id='jobTitle'
               placeholder='Enter Job Title'
+              className='outline-2 outline-[#5D0703] text-[#5D0703] px-5 py-1 rounded-lg font-rose'
             />
             {errors.jobTitle && <p>{errors.jobTitle.message}</p>}
           </div>
-          <div>
-            <label htmlFor='company'>Company</label>
+          <div className='flex flex-col gap-2 py-3'>
+            <label htmlFor='company' className='text-[#5D0703] font-bebas text-xl'>Company</label>
             <input 
               {...register("company", { required: "Company is required" })} type='text' name='company' id='company'
-              placeholder='Enter Company Name'  
+              placeholder='Enter Company Name'
+              className='outline-2 outline-[#5D0703] text-[#5D0703] px-5 py-1 rounded-lg font-rose'  
             />
             {errors.company && <p>{errors.company.message}</p>}
           </div>
-          <div>
-            <label htmlFor='industry'>Industry</label>
-            <select {...register("industry", { required: "Industry is required" })} name='industry' id='industry'>
+          <div className='flex flex-col gap-2 py-3'>
+            <label htmlFor='industry' className='text-[#5D0703] font-bebas text-xl'>Industry</label>
+            <select 
+              {...register("industry", { required: "Industry is required" })} name='industry' id='industry'
+              className='outline-2 outline-[#5D0703] text-[#5D0703] px-5 py-1 rounded-lg font-rose'
+            >
               <option value="">Select industry</option>
               <option value="Software Engineering">Software Engineering</option>
               <option value="FinTech & Banking">FinTech & Banking</option>
@@ -77,34 +82,67 @@ const JobForm = () => {
             </select>
             {errors.industry && <p>{errors.industry.message}</p>}
           </div>
-          <div>
-            <label htmlFor='openings'>Openings</label>
+          <div className='flex flex-col gap-2 py-3'>
+            <label htmlFor='openings' className='text-[#5D0703] font-bebas text-xl'>Openings</label>
             <input 
               {...register("openings", { required: "Job opening is required", min: { value: 1, message: "At least one opening is required" },
               valueAsNumber: true })} type='number' name='openings' id='openings' placeholder='Enter Openings'
+              className='outline-2 outline-[#5D0703] text-[#5D0703] px-5 py-1 rounded-lg font-rose'
             />
             {errors.openings && <p>{errors.openings.message}</p>}
           </div>
-          <div>
-            <label htmlFor='salary'>Salary</label>
+          <div className='flex flex-col gap-2 py-3'>
+            <label htmlFor='salary' className='text-[#5D0703] font-bebas text-xl'>Salary</label>
             <input 
               {...register("salary", { required: "Salary is required", min:{ value: 1,  message: "At least on" } })}
-              type='number' name='salary' id='salary' placeholder='Enter Salary'               
+              type='number' name='salary' id='salary' placeholder='Enter Salary' 
+              className='outline-2 outline-[#5D0703] text-[#5D0703] px-5 py-1 rounded-lg font-rose'              
             />
             {errors.salary && <p>{errors.salary.message}</p>}
           </div>
-          <div>
-            <label htmlFor='skillInput'>Required Skills</label>
-            <input 
+          <div className='flex flex-col gap-2 py-3'>
+            <label htmlFor='skillInput' className='text-[#5D0703] font-bebas text-xl'>Required Skills</label>
+            <div className="flex flex-wrap gap-2 mt-3">
+              {requiredSkills.map((skill, index) => (
+                <div
+                  key={index}
+                  className="flex items-center gap-2 bg-[#EEDCC8] text-[#5D0703] px-3 py-1 rounded-lg"
+                >
+                  <span>{skill}</span>
+
+                  <button
+                    type="button"
+                    className='font-bold cursor-pointer'
+                    onClick={() => handleRemoveSkill(skill)}
+                  >
+                    X
+                  </button>
+                </div>
+              ))}
+            </div>
+            <div className='flex justify-between'>
+              <input 
               type='text' name='skillInput' id='skillInput' value={skillInput} onChange={(e) => setSkillInput(e.target.value)}
               placeholder='Enter Skill'
+              className='outline-2 outline-[#5D0703] text-[#5D0703] px-5 py-1 rounded-lg font-rose w-[85%]'
               />
+
+              <button 
+                onClick={() => handleAddSkill()}
+                type='button'
+                className='flex items-center text-[#5D0703] cursor-pointer font-bebas text-lg'
+              >
+                <IoAddOutline/>
+                Add Skill
+              </button>
+            </div>
             {errors.requiredSkills && <p>{errors.requiredSkills.message}</p>}
           </div>
-          <div>
-            <label htmlFor='jobDescription'>Job Description</label>
+          <div className='flex flex-col gap-2 py-3'>
+            <label htmlFor='jobDescription' className='text-[#5D0703] font-bebas text-xl'>Job Description</label>
             <textarea 
               {...register("jobDescription", { required: true })} name='jobDescription' id='jobDescription' placeholder='Enter Job Description'
+              className='outline-2 outline-[#5D0703] text-[#5D0703] px-5 py-1 rounded-lg font-rose'
             />
             {errors.jobDescription && <p>{errors.jobDescription.message}</p>}
           </div>
