@@ -1,6 +1,7 @@
 import React, { useState } from 'react'
 import { useForm } from 'react-hook-form'
 import { IoAddOutline } from "react-icons/io5";
+import { RxCross1 } from "react-icons/rx";
 
 const JobForm = () => {
   const { register, handleSubmit, formState: { errors }, watch, setValue } = useForm({defaultValues: { requiredSkills: [] }, mode:onsubmit});
@@ -46,16 +47,16 @@ const JobForm = () => {
               placeholder='Enter Job Title'
               className='outline-2 outline-[#5D0703] text-[#5D0703] px-5 py-1 rounded-lg font-rose'
             />
-            {errors.jobTitle && <p>{errors.jobTitle.message}</p>}
+            {errors.jobTitle && <p className='font-rose text-sm text-red-500'>{errors.jobTitle.message}*</p>}
           </div>
           <div className='flex flex-col gap-2 py-3'>
             <label htmlFor='company' className='text-[#5D0703] font-bebas text-xl'>Company</label>
             <input 
-              {...register("company", { required: "Company is required" })} type='text' name='company' id='company'
+              {...register("company", { required: "Company name is required" })} type='text' name='company' id='company'
               placeholder='Enter Company Name'
               className='outline-2 outline-[#5D0703] text-[#5D0703] px-5 py-1 rounded-lg font-rose'  
             />
-            {errors.company && <p>{errors.company.message}</p>}
+            {errors.company && <p className='font-rose text-sm text-red-500'>{errors.company.message}*</p>}
           </div>
           <div className='flex flex-col gap-2 py-3'>
             <label htmlFor='industry' className='text-[#5D0703] font-bebas text-xl'>Industry</label>
@@ -80,7 +81,7 @@ const JobForm = () => {
               <option value="Travel & Hospitality">Travel & Hospitality</option>
               <option value="Logistics & Transportation">Logistics & Transportation</option>
             </select>
-            {errors.industry && <p>{errors.industry.message}</p>}
+            {errors.industry && <p className='font-rose text-sm text-red-500'>{errors.industry.message}*</p>}
           </div>
           <div className='flex flex-col gap-2 py-3'>
             <label htmlFor='openings' className='text-[#5D0703] font-bebas text-xl'>Openings</label>
@@ -89,7 +90,7 @@ const JobForm = () => {
               valueAsNumber: true })} type='number' name='openings' id='openings' placeholder='Enter Openings'
               className='outline-2 outline-[#5D0703] text-[#5D0703] px-5 py-1 rounded-lg font-rose'
             />
-            {errors.openings && <p>{errors.openings.message}</p>}
+            {errors.openings && <p className='font-rose text-sm text-red-500'>{errors.openings.message}*</p>}
           </div>
           <div className='flex flex-col gap-2 py-3'>
             <label htmlFor='salary' className='text-[#5D0703] font-bebas text-xl'>Salary</label>
@@ -98,24 +99,24 @@ const JobForm = () => {
               type='number' name='salary' id='salary' placeholder='Enter Salary' 
               className='outline-2 outline-[#5D0703] text-[#5D0703] px-5 py-1 rounded-lg font-rose'              
             />
-            {errors.salary && <p>{errors.salary.message}</p>}
+            {errors.salary && <p className='font-rose text-sm text-red-500'>{errors.salary.message}*</p>}
           </div>
           <div className='flex flex-col gap-2 py-3'>
             <label htmlFor='skillInput' className='text-[#5D0703] font-bebas text-xl'>Required Skills</label>
-            <div className="flex flex-wrap gap-2 mt-3">
+            <div className="flex flex-wrap gap-2 mt-3 pb-3">
               {requiredSkills.map((skill, index) => (
                 <div
                   key={index}
-                  className="flex items-center gap-2 bg-[#EEDCC8] text-[#5D0703] px-3 py-1 rounded-lg"
+                  className="flex items-center gap-1 bg-[#5D0703] text-[#EEDCC8] px-3 py-1 rounded-full"
                 >
-                  <span>{skill}</span>
+                  <span className='pb-1'>{skill}</span>
 
                   <button
                     type="button"
                     className='font-bold cursor-pointer'
                     onClick={() => handleRemoveSkill(skill)}
                   >
-                    X
+                    <RxCross1 className='cursor-pointer'/>
                   </button>
                 </div>
               ))}
@@ -142,12 +143,17 @@ const JobForm = () => {
             <label htmlFor='jobDescription' className='text-[#5D0703] font-bebas text-xl'>Job Description</label>
             <textarea 
               {...register("jobDescription", { required: true })} name='jobDescription' id='jobDescription' placeholder='Enter Job Description'
-              className='outline-2 outline-[#5D0703] text-[#5D0703] px-5 py-1 rounded-lg font-rose'
+              className='outline-2 outline-[#5D0703] text-[#5D0703] px-5 pt-3 py-1 rounded-lg font-rose'
             />
             {errors.jobDescription && <p>{errors.jobDescription.message}</p>}
           </div>
 
-          <button type='submit'>Publish Job</button>
+          <button 
+            type='submit'
+            className='bg-[#5D0703] text-[#EEDCC8] rounded-lg px-5 py-1 w-[55%] mt-3 font-bebas text-xl cursor-pointer block mx-auto'
+          >
+            Publish Job
+          </button>
         </form>
       </div>
     </div>
