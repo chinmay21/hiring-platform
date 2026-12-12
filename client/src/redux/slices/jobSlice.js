@@ -1,11 +1,12 @@
 import { createSlice } from "@reduxjs/toolkit";
-import { getAllJobs, getFilteredJobs, getJobById, getCreatedJobs } from "../operations/jobAPI";
+import { getAllJobs, getFilteredJobs, getJobById, getCreatedJobs, createJob } from "../operations/jobAPI";
 
 const initialState = {
     jobs: [],
     filteredJobs: [],
     createdJobs: [],
     job: null,
+    newJob: {},
     loading: false,
     error: null
 }
@@ -79,9 +80,22 @@ const jobSlice = createSlice({
                 state.loading = false;
                 state.error = action.payload;
             })
+            .addCase(createJob.pending, (state) => {
+                state.loading = true;
+                state.error = null;
+            })
+            .addCase(createJob.fulfilled, (state, action) => {
+                state.loading = false;
+                state.newJob = action.payload;
+                state.createdJobs.unshift(action.payload);
+            })
+            .addCase(createJob.rejected, (state, action) => {
+                state.loading = false;
+                state.error = action.payload;
+            })
     }
 
 });
 
-export const {setJobs, setFilteredJobs, setJob, setCreatedJobs} = jobSlice.actions;
+export const {setJobs, setFilteredJobs, setJob, setCreatedJobs, setNewJob} = jobSlice.actions;
 export default jobSlice.reducer;

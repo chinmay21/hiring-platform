@@ -53,3 +53,19 @@ export const getCreatedJobs = createAsyncThunk("/job/getCreatedJobs", async(_, t
         return thunkAPI.rejectWithValue(error.response?.data?.message || error.message);
     }
 });
+
+export const createJob = createAsyncThunk("/job/createJob", 
+    async({jobTitle, openings, jobDescription, salary, requiredSkills, industry, company}, thunkAPI) => {
+        try{
+            const response = await apiConnector("POST", jobEndpoints.CREATE_JOB, 
+            {jobTitle, openings, jobDescription, salary, requiredSkills, industry, company});
+
+            return response.data.job;
+        }
+        catch(error) {
+            console.error("createJob error:", error.response?.data || error);
+
+            return thunkAPI.rejectWithValue(error.response?.data?.message || error.message);
+        }
+    }
+);

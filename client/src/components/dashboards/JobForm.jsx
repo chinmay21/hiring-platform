@@ -1,12 +1,16 @@
-import React, { useState } from 'react'
+import React, { useState, useEffect } from 'react'
 import { useForm } from 'react-hook-form'
 import { IoAddOutline } from "react-icons/io5";
 import { RxCross1 } from "react-icons/rx";
+import { useDispatch } from "react-redux";
+import { createJob } from '../../redux/operations/jobAPI';
+import { toast } from 'react-toastify'
 
 const JobForm = () => {
-  const { register, handleSubmit, formState: { errors }, watch, setValue } = useForm({defaultValues: { requiredSkills: [] }, mode:onsubmit});
+  const { register, handleSubmit, reset, formState: { errors }, watch, setValue } = useForm({defaultValues: { requiredSkills: [] }, mode:"onSubmit"});
   const [skillInput, setSkillInput] = useState('');
   const requiredSkills = watch("requiredSkills");
+  const dispatch = useDispatch();
 
   const handleAddSkill = () => {
     const newSkill = skillInput.trim();
@@ -36,10 +40,28 @@ const JobForm = () => {
     )
   }
 
+  useEffect(() => {
+      dispatch(createJob());
+  }, [dispatch]);
+
+  const onSubmit = async (data) => {
+    try{
+      await dispatch(createJob(data)).unwrap();
+
+      toast.success("Job published successfully!");
+
+      reset();
+      setSkillInput('');
+    }
+    catch(error) {
+      toast.error(error || "Failed to publish job");
+    }
+  };
+
   return (
     <div>
       <div>
-        <form onSubmit={handleSubmit()}>
+        <form onSubmit={handleSubmit(onSubmit)}>
           <div className='flex flex-col gap-2 py-3'>
             <label htmlFor='jobTitle' className='text-[#5D0703] font-bebas text-xl'>Job Title</label>
             <input 
